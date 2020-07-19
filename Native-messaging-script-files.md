@@ -17,6 +17,7 @@ Chromium-based browsers:
 ```
 {
     "allowed_origins": [
+        "chrome-extension://pdffhmdngciaglkoonimfcmckehcpafo/",
         "chrome-extension://oboonakemofpalcgghocfoadofidjkkk/"
     ],
     "description": "KeePassXC integration with native messaging support",
