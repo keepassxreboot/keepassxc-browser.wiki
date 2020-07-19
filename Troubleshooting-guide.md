@@ -1,4 +1,4 @@
-Here's a general checklist for KeePassXC-Browser related connection issues:
+Here's a general checklist for KeePassXC-Browser related connection issues. Make sure you have read the basic [Getting Started](https://keepassxc.org/docs/KeePassXC_GettingStarted.html#_setup_browser_integration) documentation for the browser extension.
 
 ### 1) After enabling Browser Integration and support for your browser
 Depending on the operating system the `org.keepassxc.keepassxc_browser.json` native messaging script file shoud be installed to these locations:
