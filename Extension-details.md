@@ -17,8 +17,8 @@ Background scripts
 
 
 
-Content script objects
-======================
+Content scripts and Objects
+===========================
 
 keepassxc-browser.js
 - `kpxcIcons` handles all extension icons on the web page.
