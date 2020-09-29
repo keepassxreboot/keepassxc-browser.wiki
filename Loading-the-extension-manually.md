@@ -18,6 +18,8 @@ Next, open the `org.keepassxc.keepassxc_browser.json` ([Troubleshooting guide](h
     ],
 ```
 
+It's also preferred to disable _Update native messaging manifest files_ option from KeePassXC's Browser Integration Advanced tab.
+
 When you reload the extension it should now connect to KeePassXC.
 
 ### Load the temporary extension to the browser
