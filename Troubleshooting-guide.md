@@ -62,7 +62,16 @@ It should show the following for QtNetwork and QtCore frameworks:
 `@executable_path/../Frameworks/QtNetwork.framework/Versions/5/QtNetwork`
 `@executable_path/../Frameworks/QtCore.framework/Versions/5/QtCore`
 
-It's possible to use KeePassXC without the proxy feature. This means the connection between the extension and KeePassXC is direct and KeePassXC must not be launched before the browser does it (at the startup or from the popup). This mean the extension cannot be connected to KeePassXC on-the-fly. Proxy can be disabled from the Advanced tab of Browser Integration settings. This is not the recommended setting.
+#### Find the native messaging configuration path with strace
+If keepassxc-proxy is not launched and the extension still says it cannot connect, in Linux you can use `strace` to see where a browser tries to load the script file.
+
+You should first seek the PID of your browser's (Firefox in this case) main process (the first PID that shows /usr/bin/firefox).
+
+Then use the following command: `sudo strace -p PID -f -e trace=file -o strace.log`
+
+Switch to your browser, open the extension popup and press reload. That should trigger the Native Messaging to open the script file. Then exit the strace and open the strace.log file. Seek for json and you should see a line similar to this:
+
+`5390 openat(AT_FDCWD, "/home/varjolintu/.mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json", O_RDONLY) = 124`
 
 ### 4) Debug the extension itself
 If everything else seems to be OK but you still have issues please try to debug the extension.
