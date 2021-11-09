@@ -36,6 +36,8 @@ For now, the .json file needed can be symlinked or copied to those directions, f
 - Tor Browser `~/Library/Application Support/TorBrowser-Data/Browser/Mozilla/NativeMessagingHosts`
 - Edge `~/Library/Application Support/Microsoft Edge/NativeMessagingHosts`
 
+Brave browser uses the Chrome storage location for native messaging. Choose the Chrome checkbox in KeePassXC Browser integration settings. 
+
 If you use any other browser the configuration location can vary. In these cases the script file must be copied manually.
 
 #### Other browsers
