@@ -97,3 +97,12 @@ Chromium-based browsers:
 Firefox:
 - Use the menu `Tools -> Web Developer -> Debugger`
 - Go to `Sources` tab on the left and search for `KeePassXC-Browser`. Open `keepassxc-browser.js`
+
+### Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
+
+In some cases nothing of the above works, and `keepassxc-proxy.exe` still doesn't start.
+If so, [please check](https://stackoverflow.com/questions/42552699/failed-to-start-native-messaging-host-on-windows-comspec-is-not-set) if you have `ComSpec` environment variable unset. That should point to `cmd.exe`.
+
+Enviroment variables can be checked by running `rundll32 sysdm.cpl,EditEnvironmentVariables` from Command Prompt as administrator.
+Alternatively it's found from `Control Panel > System and Security > System > Advanced system settings > Advanced > Environment Variables`.
+`ComSpec` should usually point to `C:\WINDOWS\system32\cmd.exe`, but it should be adjusted for your system. After applying the enviroment variable, logout/login or restarting the system is needed.
