@@ -98,7 +98,7 @@ Firefox:
 - Use the menu `Tools -> Web Developer -> Debugger`
 - Go to `Sources` tab on the left and search for `KeePassXC-Browser`. Open `keepassxc-browser.js`
 
-### Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
+### 5) Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
 
 In some cases nothing of the above works, and `keepassxc-proxy.exe` still doesn't start.
 If so, [please check](https://stackoverflow.com/questions/42552699/failed-to-start-native-messaging-host-on-windows-comspec-is-not-set) if you have `ComSpec` environment variable unset. That should point to `cmd.exe`.
