@@ -24,7 +24,7 @@ Content scripts and Objects
 Main functionality is divided to these content scripts:
 - `keepassxc-browser.js` handles all messaging and works as the base script.
 - `fields.js` provides methods for input field handling and detection.
-- 'fill.js' handles all different filling variations from Autocomplete Menu, context menus etc.
+- `fill.js` handles all different filling variations from Autocomplete Menu, context menus etc.
 - `form.js` identifies form submits and password changes.
 - `icons.js` handles all extension icons on the web page.
 - `observer-helper.js` handles the dynamic input field detection (MutationObserver).
