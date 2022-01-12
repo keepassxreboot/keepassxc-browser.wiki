@@ -60,7 +60,7 @@ Page load
 +-+---------------------------+
   |
 +-v------------------------------------+
-| kpxc.identifyFormInputs()   &lt;-------+   Identifies all forms in the page and save them and the input fields.
+| kpxc.identifyFormInputs()    &lt;-------+   Identifies all forms in the page and save them and the input fields.
 +-+------------------------------------+ 
   |                                 | 
 +-v-----------------------------+   |
