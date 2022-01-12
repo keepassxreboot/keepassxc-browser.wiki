@@ -9,10 +9,11 @@ This information is only valid with KeePassXC-Browser version 1.7.0 and newer.
 Background scripts
 ==================
 - `browserAction.js` handles the extension icon and popup switching.
+- `client.js` handles all connections and messages between KeePassXC using Native Messaging.
 - `event.js` handles all events and messages between background scripts and content scripts.
 - `httpauth.js` handles HTTP Basic Auth filling.
 - `init.js` initializes the background scripts on extension load and controls the tab information.
-- `keepass.js` handles all connections and messages between KeePassXC using Native Messaging.
+- `keepass.js` handles all basic functionality, commands and saved databases.
 - `page.js` handles content script related changes and stores necessary information and credentials from tabs.
 
 
@@ -20,23 +21,34 @@ Background scripts
 Content scripts and Objects
 ===========================
 
-keepassxc-browser.js
-- `kpxcIcons` handles all extension icons on the web page.
-- `kpxcForm` identifies form submits and password changes.
-- `kpxcFields` provides methods for input field handling and detection.
-- `kpxc` is the main content script Object where almost everything happens.
-- `kpxcObserverHelper` handles the dynamic input field detection (MutationObserver).
+Main functionality is divided to these content scripts:
+- `keepassxc-browser.js` handles all messaging and works as the base script.
+- `fields.js` provides methods for input field handling and detection.
+- 'fill.js' handles all different filling variations from Autocomplete Menu, context menus etc.
+- `form.js` identifies form submits and password changes.
+- `icons.js` handles all extension icons on the web page.
+- `observer-helper.js` handles the dynamic input field detection (MutationObserver).
 
-keepassxc-browser.js also handles other content scripts:
-- `autocomplete.js` handles the Autocomplete Menu.
+Other actions are handled by:
+- `autocomplete.js` base class for all Autocomplete Menus.
 - `banner.js` handles the Credential Banner, shown when new/modified credentials are identified.
+- 'credential-autocomplete.js` handles Autocomplete Menu for credentials.
 - `define.js` handles the Custom Login Fields selector.
 - `pwgen.js` handles the Password Generator and icon(s).
-- `sites.js` handles predefined web page configurations.
+- `totp-autocomplete' handles Autocomplete Menu for TOTP.
 - `totp-field.js` handles OTP input fields and icon(s).
 - `ui.js` - Generic content script functions and prototype additions/overrides.
 - `username-field.js` handles username field input fields and icon(s).
 
+
+Global scripts
+==============
+
+Global scripts are used both for background and content scripts.
+
+- `global.js` includes all global functions needed by scripts.
+- `sites.js` handles predefined web page configurations.
+- `translate.js` includes all translation related functions.
 
 
 Page load
@@ -47,13 +59,13 @@ Page load
 | kpxc.initCredentialFields() |         Identifies all forms in the page. Save the forms and input fields.
 +-+---------------------------+
   |
-+-v-------------------------+
++-v------------------------------------+
 | kpxc.identifyFormInputs() &lt;-------+   Identifies all forms in the page and save them and the input fields.
-+-+-------------------------+       | 
++-+------------------------------------+ 
   |                                 | 
-+-v-----------------------+         |
-| kpxc.getAllPageInputs() |         |   Return all input fields on the page, but ignore previously detected.
-+-+--------------+--------+         |   (If not found, try again in 2 seconds.)
++-v-----------------------------+   |
+| kpxcFields.getAllPageInputs() |   |   Return all input fields on the page, but ignore previously detected.
++-+--------------+--------------+   |   (If not found, try again in 2 seconds.)
   |              |------------------+
   | +------------v------------+
   | | kpxc.initCombinations() |         Handles and saves input fields as username/password combinations.
@@ -77,9 +89,9 @@ Dynamic input field detection
 =============================
 <pre>
 
-+----------------------------------+
-| kpxc.observer (MutationObserver) |        MutationObserver handler.
-+-+--------------------------------+
++------------------------------------------------+
+| kpxcObserverHelper.observer (MutationObserver) |        MutationObserver handler.
++-+----------------------------------------------+
   |
 +-v-----------------------------------+
 | Ignore unnecessary nodes (elements) |     Don't handle any mutations that are not necessary.
