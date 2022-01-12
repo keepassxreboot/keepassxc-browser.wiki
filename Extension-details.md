@@ -32,10 +32,10 @@ Main functionality is divided to these content scripts:
 Other actions are handled by:
 - `autocomplete.js` base class for all Autocomplete Menus.
 - `banner.js` handles the Credential Banner, shown when new/modified credentials are identified.
-- 'credential-autocomplete.js` handles Autocomplete Menu for credentials.
+- `credential-autocomplete.js` handles Autocomplete Menu for credentials.
 - `define.js` handles the Custom Login Fields selector.
 - `pwgen.js` handles the Password Generator and icon(s).
-- `totp-autocomplete' handles Autocomplete Menu for TOTP.
+- `totp-autocomplete` handles Autocomplete Menu for TOTP.
 - `totp-field.js` handles OTP input fields and icon(s).
 - `ui.js` - Generic content script functions and prototype additions/overrides.
 - `username-field.js` handles username field input fields and icon(s).
