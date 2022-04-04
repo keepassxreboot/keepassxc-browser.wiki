@@ -71,6 +71,8 @@ Use the following command: `sudo strace -f -p $(pgrep firefox) 2>&1 | grep keepa
 
 With macOS, use opensnoop instead: `sudo opensnoop -n firefox-bin | grep org.keepassxc`
 
+With Windows you can use [Process Monitor](https://docs.microsoft.com/en-us/sysinternals/downloads/procmon).
+
 The go to your browser, open the extension popup and press reload. That should trigger the Native Messaging to open the script file. You should see a line similar to this:
 
 `[pid 21992] openat(AT_FDCWD, "/home/varjolintu/.mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json", O_RDONLY <unfinished ...>`
