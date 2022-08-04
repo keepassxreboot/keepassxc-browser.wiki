@@ -1,8 +1,9 @@
 Here's a general checklist for KeePassXC-Browser related connection issues. Make sure you have read the basic [Getting Started](https://keepassxc.org/docs/KeePassXC_GettingStarted.html#_setup_browser_integration) documentation for the browser extension.
 
-Please make sure that if you are using Linux and your browser is installed via Snap, it won't work because the API connecting to KeePassXC cannot escape the browser sandbox. Use the official PPA or AppImage instead.
+Please make sure that if you are using Linux and your browser is installed via Snap, it won't work because the API connecting to KeePassXC cannot escape the browser sandbox. Only Firefox Beta releases with Ubuntu already provide a working Native Messaging with Snaps. Use the official PPA or AppImage instead.
 
 ### 1) After enabling Browser Integration and support for your browser
+When you encounter connection problems, you may have installed the extension with a fork of e.g. Firefox or Chromium. In this case consult the section "Other browsers".
 Depending on the operating system the `org.keepassxc.keepassxc_browser.json` native messaging script file shoud be installed to these locations:
 #### Windows
 `AppData\Local\keepassxc` or to the KeePassXC directory if using portable version.
@@ -20,6 +21,7 @@ Also there should be a registry entry found in the following location(s):
 - Firefox: `~/.mozilla/native-messaging-hosts`
 - Vivaldi: `~/.config/vivaldi/NativeMessagingHosts`
 - Tor Browser: `~/.tor-browser/app/Browser/TorBrowser/Data/Browser/.mozilla/native-messaging-hosts`
+- Librewolf (Firefox-based) `~/.librewolf/native-messaging-hosts`
 
 Tor Browser installed via the official .tar.gz package will look for the following folders (when extracted to the home folder):
 `/home/<user>/tor-browser_en-US/Browser/TorBrowser/Data/Browser/.mozilla/native-messaging-hosts/` and globally from `/usr/lib/mozilla/native-messaging-hosts/`.
