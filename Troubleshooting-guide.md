@@ -112,3 +112,8 @@ If so, [please check](https://stackoverflow.com/questions/42552699/failed-to-sta
 Enviroment variables can be checked by running `rundll32 sysdm.cpl,EditEnvironmentVariables` from Command Prompt as administrator.
 Alternatively it's found from `Control Panel > System and Security > System > Advanced system settings > Advanced > Environment Variables`.
 `ComSpec` should usually point to `C:\WINDOWS\system32\cmd.exe`, but it should be adjusted for your system. After applying the enviroment variable, logout/login or restarting the system is needed.
+
+#### Group policy changes
+
+Workspace computers might have [NativeMessagingUserLevelHosts](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#nativemessaginguserlevelhosts) disabled.
+In this case `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\NativeMessagingUserLevelHosts` is set to zero. Active policies can be checked via `edge://policy`.
