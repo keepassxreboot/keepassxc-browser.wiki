@@ -79,6 +79,10 @@ The go to your browser, open the extension popup and press reload. That should t
 
 `[pid 21992] openat(AT_FDCWD, "/home/varjolintu/.mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json", O_RDONLY <unfinished ...>`
 
+#### Linux: Check Unix domain socket path
+
+The default socket path has been updated in KeePassXC 2.7.4 Updating or downgrading KeePassXC can cause this socket file to point to a wrong location. When using `$XDG_RUNTIME_DIR` socket file should exists under `/run/user/1000/app/org.keepassxc.KeePassXC/org.keepassxc.KeePassXC.BrowserServer` and the symbolic link at `/run/user/1000/org.keepassxc.KeePassXC.BrowserServer` for backwards compatibility should point to this file. If `/run/user/1000/org.keepassxc.KeePassXC.BrowserServer` is not a symbolic link, the file should be destroyed and let KeePassXC to create it again when restarted.
+
 ### 4) Debug the extension itself
 If everything else seems to be OK but you still have issues please try to debug the extension.
 
