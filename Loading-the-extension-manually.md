@@ -7,8 +7,7 @@ With Firefox you can also use `web-ext`. See https://extensionworkshop.com/docum
 ### Modify the native messaging JSON script for Chromium
 
 Load the extension from `chrome://extensions/` and enable `Developer mode`.
-Check the KeePassXC-Browser ID:
-![](https://i.imgur.com/BQYecoz.png)
+Check the KeePassXC-Browser ID in the extension card. It should differ from the defaults when loaded manually from sources.
 
 Next, open the `org.keepassxc.keepassxc_browser.json` ([Troubleshooting guide](https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide) shows the locations) and add the extension debug ID to the json:
 ```
