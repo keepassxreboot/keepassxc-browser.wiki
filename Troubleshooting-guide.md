@@ -1,7 +1,5 @@
 Here's a general checklist for KeePassXC-Browser related connection issues. Make sure you have read the basic [Getting Started](https://keepassxc.org/docs/KeePassXC_GettingStarted.html#_setup_browser_integration) documentation for the browser extension.
 
-Please make sure that if you are using Linux and your browser is installed via Snap, it won't work because the API connecting to KeePassXC cannot escape the browser sandbox. Only Firefox Beta releases with Ubuntu already provide a working Native Messaging with Snaps. Use the official PPA or AppImage instead.
-
 ### 1) After enabling Browser Integration and support for your browser
 When you encounter connection problems, you may have installed the extension with a fork of e.g. Firefox or Chromium. In this case consult the section "Other browsers".
 Depending on the operating system the `org.keepassxc.keepassxc_browser.json` native messaging script file shoud be installed to these locations:
@@ -108,7 +106,14 @@ Firefox:
 - Use the menu `Tools -> Web Developer -> Debugger`
 - Go to `Sources` tab on the left and search for `KeePassXC-Browser`. Open `keepassxc-browser.js`
 
-### 5) Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
+### 5) Ubuntu Snap
+
+If you are using Ubuntu based distro older than 22.04 Firefox or Chromium installed via Snap will not work. Use the official PPA or AppImage instead.
+
+If there's still an error connecting to the extension, check the container permissions by running: `flatpak permissions webextensions`.
+Another command is needed if the permission shows `no`: `flatpak permission-set webextensions org.keepassxc.keepassxc_browser snap.firefox yes`. For more detailed info, check this [blog post](https://www.bentasker.co.uk/posts/blog/general/enabling-nativemessaging-for-keepassxc-on-ubuntus-snap-firefox.html).
+
+### 6) Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
 
 In some cases nothing of the above works, and `keepassxc-proxy.exe` still doesn't start.
 If so, [please check](https://stackoverflow.com/questions/42552699/failed-to-start-native-messaging-host-on-windows-comspec-is-not-set) if you have `ComSpec` environment variable unset. That should point to `cmd.exe`.
