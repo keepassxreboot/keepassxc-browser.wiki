@@ -81,6 +81,21 @@ The go to your browser, open the extension popup and press reload. That should t
 
 The default socket path has been updated in KeePassXC 2.7.4 Updating or downgrading KeePassXC can cause this socket file to point to a wrong location. When using `$XDG_RUNTIME_DIR` socket file should exists under `/run/user/1000/app/org.keepassxc.KeePassXC/org.keepassxc.KeePassXC.BrowserServer` and the symbolic link at `/run/user/1000/org.keepassxc.KeePassXC.BrowserServer` for backwards compatibility should point to this file. If `/run/user/1000/org.keepassxc.KeePassXC.BrowserServer` is not a symbolic link, the file should be destroyed and let KeePassXC to create it again when restarted.
 
+#### Linux: Firejail
+
+Filejail also needs permissions for the proxy to run.
+File `~/.config/firejail/firefox.local` should include:
+```
+noblacklist ${RUNUSER}/app
+mkdir ${RUNUSER}/app/org.keepassxc.KeePassXC
+whitelist ${RUNUSER}/app/org.keepassxc.KeePassXC
+```
+
+And file `~/.config/firejail/keepassxc.local`:
+```
+noblacklist ${RUNUSER}/app
+```
+
 ### 4) Debug the extension itself
 If everything else seems to be OK but you still have issues please try to debug the extension.
 
