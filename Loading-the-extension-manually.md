@@ -40,7 +40,7 @@ This step is only needed for deployment. It loads all the translations from Tran
 
 ### Building
 
-Run `npm run build`.
+Run `npm run build`. Use `npm run build -- --skip-translations` to skip downloading or updating any translations.
 
 ### Installing 
 
