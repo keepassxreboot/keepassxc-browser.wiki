@@ -123,6 +123,9 @@ Firefox:
 - Use the menu `Tools -> Web Developer -> Debugger`
 - Go to `Sources` tab on the left and search for `KeePassXC-Browser`. Open `keepassxc-browser.js`
 
+See another wiki page for video instructions:
+https://github.com/keepassxreboot/keepassxc-browser/wiki/HowTo:-Special-situations-and-debugging
+
 ### 5) Ubuntu Snap
 
 If you are using Ubuntu based distro older than 22.04 Firefox or Chromium installed via Snap will not work. Use the official PPA or AppImage instead.
