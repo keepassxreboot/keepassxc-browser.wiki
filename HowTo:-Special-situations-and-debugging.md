@@ -1,4 +1,4 @@
-# Fill an extra field
+# Filling: Extra / third field
 
 Sometimes login pages have a third field user would like to fill. Use the following instructions to add one:
 1. Choose Username, Password and String Field from Custom Login Fields icon using the extension popup. Confirm the selections.
