@@ -7,6 +7,8 @@ Sometimes login pages have a third field user would like to fill. Use the follow
 
 ![Extra Field](https://user-images.githubusercontent.com/24570482/221929971-19972643-649c-48af-9e15-049d798263eb.gif)
 
+![Extra Field](https://user-images.githubusercontent.com/24570482/221941285-37e92a33-37f1-4930-a9b6-678f8f23b2fc.gif)
+
 # Firefox: Debug background scripts
 
 1. Go to `about:debugging`, select "This Firefox" page.
