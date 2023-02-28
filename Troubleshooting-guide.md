@@ -124,7 +124,7 @@ Firefox:
 - Go to `Sources` tab on the left and search for `KeePassXC-Browser`. Open `keepassxc-browser.js`
 
 See another wiki page for video instructions:
-https://github.com/keepassxreboot/keepassxc-browser/wiki/HowTo:-Special-situations-and-debugging
+[HowTo: Special situations and debugging](https://github.com/keepassxreboot/keepassxc-browser/wiki/HowTo:-Special-situations-and-debugging)
 
 ### 5) Ubuntu Snap
 
