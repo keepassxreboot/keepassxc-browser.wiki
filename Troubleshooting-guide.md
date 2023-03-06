@@ -133,7 +133,20 @@ If you are using Ubuntu based distro older than 22.04 Firefox or Chromium instal
 If there's still an error connecting to the extension, check the container permissions by running: `flatpak permissions webextensions`.
 Another command is needed if the permission shows `no`: `flatpak permission-set webextensions org.keepassxc.keepassxc_browser snap.firefox yes`. For more detailed info, check this [blog post](https://www.bentasker.co.uk/posts/blog/general/enabling-nativemessaging-for-keepassxc-on-ubuntus-snap-firefox.html).
 
-### 6) Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
+### 6) AppArmor with Ubuntu
+
+If AppArmor is used with Firefox installed from PPA, the following rules must be applied to `/etc/apparmor.d/usr.bin.firefox`:
+```
+# Native Messaging
+owner @{HOME}/.mozilla/**/native-messaging-hosts/** ixr,
+/usr/bin/keepassxc-proxy ixr,
+/run/user/1000/org.keepassxc.KeePassXC.BrowserServer ixr,
+/run/user/1000/app/org.keepassxc.KeePassXC/org.keepassxc.KeePassXC.BrowserServer wr,
+```
+
+After adding the rules, restart the profile using `sudo aa-enforce /etc/apparmor.d/usr.bin/firefox`.
+
+### 7) Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
 
 In some cases nothing of the above works, and `keepassxc-proxy.exe` still doesn't start.
 If so, [please check](https://stackoverflow.com/questions/42552699/failed-to-start-native-messaging-host-on-windows-comspec-is-not-set) if you have `ComSpec` environment variable unset. That should point to `cmd.exe`.
