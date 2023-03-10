@@ -159,3 +159,5 @@ Alternatively it's found from `Control Panel > System and Security > System > Ad
 
 Workspace computers might have [NativeMessagingUserLevelHosts](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies#nativemessaginguserlevelhosts) disabled.
 In this case `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\NativeMessagingUserLevelHosts` is set to zero. Active policies can be checked via `edge://policy`.
+
+Configure the registry using [these values](https://keepassxc.org/docs/KeePassXC_UserGuide.html#_advanced_setup).
