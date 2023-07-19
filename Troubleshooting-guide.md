@@ -66,7 +66,7 @@ The extension ID under `allowed_origins` should be `chrome-extension://oboonakem
 With Chromium-based browsers you can check that the extension ID is the same with what is shown at the extensions page.
 
 ### 3) Check if keepassxc-proxy is launched and running
-Connection between KeePassXC and the browser extension is managed by `keepassxc-proxy` binary. Make sure this is up and running. If not try to start it manually. If there is no keepassxc-proxy process and you are using Snap, check the section [below](https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide/_edit#5-ubuntu-snap). Under macOS the binary can be found inside the KeePassXC.app at `Contents/MacOS/`.
+Connection between KeePassXC and the browser extension is managed by `keepassxc-proxy` binary. Make sure this is up and running. If not try to start it manually. If there is no keepassxc-proxy process and you are using Snap, check the section [below](https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide#5-ubuntu-snap). Under macOS the binary can be found inside the KeePassXC.app at `Contents/MacOS/`.
 
 If the binary doesn't start on macOS, please check the binary linking with the following command:
 `otool -L /Applications/KeePassXC.app/Contents/MacOS/keepassxc-proxy`
