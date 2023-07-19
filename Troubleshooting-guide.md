@@ -1,5 +1,13 @@
 Here's a general checklist for KeePassXC-Browser related connection issues. Make sure you have read the basic [Getting Started](https://keepassxc.org/docs/KeePassXC_GettingStarted.html#_setup_browser_integration) documentation for the browser extension.
 
+### Basic understanding: What's happening under the hood?
+This is explained for Firefox on Linux but it's very similar for other setups.
+
+1. If you enable browser integration for Firefox in KeepassXC (Application Settings -> Browser Integration -> [x] Firefox -> OK), KeepassXC writes a small config file to `~/.mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json`. This config file contains the location of keepassxc-proxy (for example`/usr/bin/keepassxc-proxy`)
+2. If you start Firefox it reads the json file. This explains why, in some cases, a restart of Firefox is necessary. The technology used here is called [native messaging](https://developer.chrome.com/docs/extensions/mv3/nativeMessaging/) ([here](https://github.com/mdn/webextensions-examples/tree/main/native-messaging) you can find a small but complete example). If the KeepassXC browser extension sends a native message (like it happens if you press 'Connect to database'), Firefox executes keepassxc-proxy and keeps it open. Firefox uses stdin/stdout of keepassxc-proxy for communication. So basically, Firefox just keeps stdin/stdout open for the whole time and sends/receives data to keepassxc-proxy.
+3. The communication between keepassxc-proxy and KeepassXC uses a unix domain socket (`/run/user/1000/app/org.keepassxc.KeePassXC/org.keepassxc.KeePassXC.BrowserServer`), which is provided by KeepassXC.
+
+
 ### 1) After enabling Browser Integration and support for your browser
 When you encounter connection problems, you may have installed the extension with a fork of e.g. Firefox or Chromium. In this case consult the section "Other browsers".
 Depending on the operating system the `org.keepassxc.keepassxc_browser.json` native messaging script file shoud be installed to these locations:
@@ -58,7 +66,7 @@ The extension ID under `allowed_origins` should be `chrome-extension://oboonakem
 With Chromium-based browsers you can check that the extension ID is the same with what is shown at the extensions page.
 
 ### 3) Check if keepassxc-proxy is launched and running
-Connection between KeePassXC and the browser extension is managed by `keepassxc-proxy` binary. Make sure this is up and running. If not try to start it manually. Under macOS the binary can be found inside the KeePassXC.app at `Contents/MacOS/`.
+Connection between KeePassXC and the browser extension is managed by `keepassxc-proxy` binary. Make sure this is up and running. If not try to start it manually. If there is no keepassxc-proxy process and you are using Snap, check the section [below](https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide/_edit#5-ubuntu-snap). Under macOS the binary can be found inside the KeePassXC.app at `Contents/MacOS/`.
 
 If the binary doesn't start on macOS, please check the binary linking with the following command:
 `otool -L /Applications/KeePassXC.app/Contents/MacOS/keepassxc-proxy`
@@ -78,6 +86,20 @@ With Windows you can use [Process Monitor](https://docs.microsoft.com/en-us/sysi
 The go to your browser, open the extension popup and press reload. That should trigger the Native Messaging to open the script file. You should see a line similar to this:
 
 `[pid 21992] openat(AT_FDCWD, "/home/varjolintu/.mozilla/native-messaging-hosts/org.keepassxc.keepassxc_browser.json", O_RDONLY <unfinished ...>`
+
+You can also inspect the communication between Firefox and keepassxc-proxy (in this case KeepassXC is not running, so there is no response to the `change-public-keys` request)
+
+```bash
+vagrant@jammy64-desktop:~$ ps aux | grep keepassxc-proxy
+vagrant     6560  0.0  0.5 129724 10148 ?        Sl   18:20   0:00 /usr/bin/keepassxc-proxy
+
+vagrant@jammy64-desktop:~$ sudo strace -f -yy -e read,write -s 1000000 -p 6560
+strace: Process 6560 attached with 2 threads
+[pid  6564] read(0<pipe:[67486]>, "\263\0\0\0{\"action\":\"change-public-keys\",\"publicKey\":\"m1LLw1QtVNd+9F//r0tm+y7+BMhb0s+k8QAM9eysgnM=\",\"nonce\":\"E4EBHcQ97S7daz0yJHMk+M7Cf7rIDVfn\",\"clientID\":\"Hx6X0b0/D2pnJb3qoNRqX2PshmKgoCQC\"}", 4096) = 183
+[pid  6564] write(3<anon_inode:[eventfd]>, "\1\0\0\0\0\0\0\0", 8) = 8
+[pid  6560] read(3<anon_inode:[eventfd]>, "\1\0\0\0\0\0\0\0", 16) = 8
+[pid  6564] read(0<pipe:[67486]>,
+```
 
 #### Linux: Check Unix domain socket path
 
@@ -130,8 +152,15 @@ See another wiki page for video instructions:
 
 If you are using Ubuntu based distro older than 22.04 Firefox or Chromium installed via Snap will not work. Use the official PPA or AppImage instead.
 
-If there's still an error connecting to the extension, check the container permissions by running: `flatpak permissions webextensions`.
-Another command is needed if the permission shows `no`: `flatpak permission-set webextensions org.keepassxc.keepassxc_browser snap.firefox yes`. For more detailed info, check this [blog post](https://www.bentasker.co.uk/posts/blog/general/enabling-nativemessaging-for-keepassxc-on-ubuntus-snap-firefox.html).
+If there's still an error connecting to the extension, check the container permissions by running: `flatpak permissions webextensions`. Maybe flatpak needs to be installed before (`apt-get install -y flatpak`). Another command is needed if the permission shows `no`: `flatpak permission-set webextensions org.keepassxc.keepassxc_browser snap.firefox yes`. To verify correct permissions, use
+
+```bash
+vagrant@jammy64-desktop:~$ flatpak permissions
+Table         Object                          App          Permissions Data
+webextensions org.keepassxc.keepassxc_browser snap.firefox yes         0x00
+```
+
+For more detailed info, check this [blog post](https://www.bentasker.co.uk/posts/blog/general/enabling-nativemessaging-for-keepassxc-on-ubuntus-snap-firefox.html).
 
 ### 6) AppArmor with Ubuntu
 
