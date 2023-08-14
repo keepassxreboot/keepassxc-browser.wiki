@@ -1,15 +1,22 @@
-### Loading the extension manually
+## Loading the extension manually
 
-If you have downloaded the sources from GitHub and you want to test or make a new feature you have to do some manual tweaking to get everything working.
+First, download and extract the sources of the current `develop` branch from [GitHub](https://github.com/keepassxreboot/keepassxc-browser/archive/refs/heads/develop.zip). For git users, it's more obvious to use `git clone https://github.com/keepassxreboot/keepassxc-browser.git`.
 
-With Firefox you can also use `web-ext`. See https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/ for further information.
+### Firefox
+1. Open `about:debugging#/runtime/this-firefox` and click _Load Temporary Add-on_.
+2. Browse to the extension folder and select `manifest.json` file.
 
-### Modify the native messaging JSON script for Chromium
+With Firefox you can also load a new Firefox process with the extension using `web-ext`. See https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/ for further information.
 
-Load the extension from `chrome://extensions/` and enable `Developer mode`.
-Check the KeePassXC-Browser ID in the extension card. It should differ from the defaults when loaded manually from sources.
+### Chrome (and other Chromium-based browsers)
+1. Go to `chrome://extensions/` and enable `Developer mode`.
+2. Click _Load unpacked button_. Select the extracted extension folder.
+3. Check the KeePassXC-Browser ID in the extension card. It should differ from the default when loaded manually from sources.
+4. Modify the native messaging JSON script (instructions below). 
 
-Next, open the `org.keepassxc.keepassxc_browser.json` ([Troubleshooting guide](https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide) shows the locations) and add the extension debug ID to the json:
+#### Modify the native messaging JSON script for Chromium
+
+Open the `org.keepassxc.keepassxc_browser.json` ([Troubleshooting guide](https://github.com/keepassxreboot/keepassxc-browser/wiki/Troubleshooting-guide) shows the locations) and add the extension debug ID to the json:
 ```
     "allowed_origins": [
         "chrome-extension://kdggfocfphncghpalgjiecgcnpgglmef/",
@@ -18,14 +25,7 @@ Next, open the `org.keepassxc.keepassxc_browser.json` ([Troubleshooting guide](h
 ```
 
 It's also preferred to disable _Update native messaging manifest files_ option from KeePassXC's Browser Integration Advanced tab.
-
-When you reload the extension it should now connect to KeePassXC.
-
-### Load the temporary extension to the browser
-
-With Firefox, open `about:debugging#/runtime/this-firefox` and click _Load Temporary Add-on_. Browse to the unzipped folder and select `manifest.json` file.
-
-With Chromium, open `chrome://extensions`, enable _Developer Mode_ from the top-right and click _Load unpacked button_. Select the unzipped folder.
+When you reload the extension it should now connect to KeePassXC. Debug builds of KeePassXC already support setting a custom extension ID directly from KeePassXC settings.
 
 ## Build extension into .zip file and load
 
