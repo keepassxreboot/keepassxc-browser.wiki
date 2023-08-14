@@ -10,6 +10,8 @@ It's recommeneded to temporarily disable the stable extension if that is install
 
 With Firefox you can also load a new Firefox process with the extension using `web-ext`. See https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/ for further information.
 
+Please note that with Firefox the temporary extension will be unloaded if the browser is closed. The temporary extension must be loaded again after every restart.
+
 ### Chrome (and other Chromium-based browsers)
 1. Go to `chrome://extensions/` and enable `Developer mode`.
 2. Click _Load unpacked button_. Select the extracted extension folder.
