@@ -2,7 +2,7 @@
 
 First, download and extract the sources of the current `develop` branch from [GitHub](https://github.com/keepassxreboot/keepassxc-browser/archive/refs/heads/develop.zip). For git users, it's more obvious to use `git clone https://github.com/keepassxreboot/keepassxc-browser.git`.
 
-It's recommeneded to temporarily disable the stable extension if that is installed. The temporary extension can give some kind of warning about unexpected property but that can be ignored. It's caused by the manifest.json file that contains browser-specific properties for both Firefox and Chromium.
+It's recommeneded to temporarily disable the stable extension if that is installed. The temporary extension can give some kind of warning about unexpected property but that can be ignored. It's caused by the manifest.json file that contains browser specific properties for both Firefox and Chromium.
 
 ### Firefox
 1. Open `about:debugging#/runtime/this-firefox` and click _Load Temporary Add-on_.
