@@ -6,7 +6,7 @@ It's recommeneded to temporarily disable the stable extension if that is install
 
 ### Firefox
 1. Open `about:debugging#/runtime/this-firefox` and click _Load Temporary Add-on_.
-2. Browse to the extension folder and select `manifest.json` file.
+2. Browse to the extension's `keepassxc-browser/` subfolder and select `manifest.json` file.
 
 With Firefox you can also load a new Firefox process with the extension using `web-ext`. See https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/ for further information.
 
@@ -14,7 +14,7 @@ Please note that with Firefox the temporary extension will be unloaded if the br
 
 ### Chrome (and other Chromium-based browsers)
 1. Go to `chrome://extensions/` and enable `Developer mode`.
-2. Click _Load unpacked button_. Select the extracted extension folder.
+2. Click _Load unpacked button_. Select the `keepassxc-browser/` subfolder under extracted extension folder.
 3. Check the KeePassXC-Browser ID in the extension card. It should differ from the default when loaded manually from sources.
 4. Modify the native messaging JSON script (instructions below). 
 
