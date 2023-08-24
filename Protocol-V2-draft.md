@@ -21,7 +21,7 @@ request-autotype
 
 ## Message format
 
-All requests are formed as following:
+All encrypted requests are formed as following:
 ```
 {
     "message": "<encrypted message>",
