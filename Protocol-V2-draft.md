@@ -388,14 +388,14 @@ TODO: Allow option to lock a single database.
 Request:
 ```
 {
-	"action": "lock-database"
+    "action": "lock-database"
 }
 ```
 Response:
 ```
 {
-	"error": "Database not opened",
-	"errorCode": 1,
+    "error": "Database not opened",
+    "errorCode": 1,
 }
 ```
 
