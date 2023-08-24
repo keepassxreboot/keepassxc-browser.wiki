@@ -407,13 +407,13 @@ Sends a Global Auto-Type request to KeePassXC and performs an automatic search f
 Request:
 ```
 {
-	"action": "request-autotype",
+    "action": "request-autotype",
     "search": "<base domain of URL>"
 }
 ```
 Response:
 ```
 {
-	"result": <boolean>
+    "result": <boolean>
 }
 ```
