@@ -1,6 +1,4 @@
-# Protocol V2 (draft)
-
-## List of commands
+# List of commands
 
 ```
 associate
@@ -19,7 +17,7 @@ request-autotype
 ```
 
 
-## Message format
+# Message format
 
 All encrypted requests are formed as following:
 ```
@@ -52,8 +50,8 @@ If all connection keys (`[Connection Keys]`) are required for the request, it co
 If only `[Current Connection Key]` is required, the array holds `id` and `key` only for the active database.
 
 
-## Commands
-### associate
+# Commands
+## associate
 
 Connects the client to the current database active on KeePassXC. A new Identification Key is generated for the association.
 Response includes the connection name given in KeePassXC.
@@ -62,22 +60,40 @@ Only applies to active database.
 Request:
 ```
 {
-    "action": "associate",
-    "idKey": "<a new identification public key>",
-    "publicKey": "<client public key>"
+    "action": <string>,
+    "idKey": <string, a new identification public key>,
+    "publicKey": <string, client public key>
 }
 ```
 Response:
 ```
 {
+    "id": <string>,
+    "hash": <string>,
+    "version": <string>
+}
+```
+
+
+Example request:
+```
+{
+    "action": "associate",
+    "idKey": "p4hA2P9wNLjYWwinEoqK43unr8xjnl8V7lCs2d6Rd3o=",
+    "publicKey": "awWQ40iK0nvfZ8R9zA1g30UcGIhGrHveQP6+YZjObkY="
+}
+```
+Example response:
+```
+{
     "id": "testclient",
-    "hash": "29234e32274a32276e25666a42",
+    "hash": "5bba70348a79595a0fa90d0b844e25560174da41c24af02913b0b523d4162ae6",
     "version": "2.8.0"
 }
 ```
 
 
-### change-public-keys (unencrypted request and response)
+## change-public-keys (unencrypted request and response)
 
 Changes the connection keys with KeePassXC for further communication. KeePassXC side's public key is returned to the client.
 
@@ -101,7 +117,7 @@ Response:
 ```
 
 
-### create-credentials
+## create-credentials
 
 Creates or updates new credentials. If no specific group is given, default group "KeePassXC-Browser Passwords" is used.
 Only applies to active database.
@@ -131,7 +147,7 @@ Response:
 ```
 
 
-### create-new-group
+## create-new-group
 
 Creates a new group. Returns the name and a new generated UUID for it.
 Only applies to active database.
@@ -153,7 +169,7 @@ Response:
 ```
 
 
-### delete-entry
+## delete-entry
 
 Deletes an entry based on entry UUID.
 Only applies to active database.
@@ -173,7 +189,7 @@ Response:
 ```
 
 
-### generate-password
+## generate-password
 
 Sends a request to KeePassXC for showing a password generator popup. Accepted password is returned.
 
@@ -191,7 +207,7 @@ Response:
 ```
 
 
-### get-credentials
+## get-credentials
 
 Returns credentials for requested URL. If `autoLockRequested` is true, database will lock immediately after credential fill.
 
@@ -225,7 +241,8 @@ Response:
 }
 ```
 
-### get-database-entries
+
+## get-database-entries
 
 Returns all entries from the selected database. Not allowed by default. This requires enabling an extra security setting in KeePassXC. No passwords are returned.
 Only applies to active database.
@@ -252,7 +269,7 @@ Response:
 ```
 
 
-### get-database-groups
+## get-database-groups
 
 Returns all groups from the selected database.
 Only applies to active database.
@@ -319,7 +336,7 @@ Response:
 ```
 
 
-### get-database-statuses
+## get-database-statuses
 
 Retrieves statuses of all databases in KeePassXC. This function is mainly used for checking if a database is associated with the client.
 
@@ -346,7 +363,7 @@ Response:
 ```
 
 
-### get-totp
+## get-totp
 
 Returns all TOTP's based on the entry UUID's from connected databases.
 
@@ -381,7 +398,7 @@ Response:
 ```
 
 
-### lock-database
+## lock-database
 
 TODO: Allow option to lock a single database.
 
@@ -399,8 +416,7 @@ Response:
 }
 ```
 
-
-### request-autotype (unencrypted request and response)
+## request-autotype (unencrypted request and response)
 
 Sends a Global Auto-Type request to KeePassXC and performs an automatic search for the selected URL.
 
