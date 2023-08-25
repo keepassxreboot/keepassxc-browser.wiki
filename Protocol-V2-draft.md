@@ -1,20 +1,21 @@
 # List of commands
 
-```
-associate
-change-public-keys
-create-credentials
-create-new-group
-delete-entry
-generate-password
-get-credentials
-get-database-entries
-get-database-groups
-get-database-statuses
-get-totp
-lock-database
-request-autotype
-```
+- `associate`: Request for associating a new client with KeePassXC.
+- `change-public-keys`: Request for passing public keys from client to server and back.
+- `create-credentials`: Request for adding or updating credentials to the database.
+- `create-new-group`: Request for creating a new group to the database.
+- `database-locked`: A signal from KeePassXC, the current active database is locked.
+- `database-unlocked`: A signal from KeePassXC, the current active database is unlocked.
+- `delete-entry`: Request for deleting an entry from the database.
+- `generate-password`: Request for generating a password. KeePassXC's settings are used.
+- `get-credentials`: Request for retrieving credentials from all connected databases.
+- `get-database-entries`: Request for retrieving all credentials in the database.
+- `get-database-groups`: Request for receiving a list of all groups in the database.
+- `get-database-statuses`: Request for receiving statuses of all databases in KeePassXC.
+- `get-totp`: Request for receiving TOTP's.
+- `lock-database`: Request for locking the database from client.
+- `request-autotype`: Request for triggering Global Auto-Type in KeePassXC.
+
 
 
 # Message format
