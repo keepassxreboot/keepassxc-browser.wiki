@@ -399,21 +399,21 @@ Response:
 ```
 
 
-## lock-database
+### lock-database
 
-TODO: Allow option to lock a single database.
+Locks databases. Setting `lockSingle` to `true` only locks the current active database. Returns always `true` if response is sent.
 
 Request:
 ```
 {
     "action": "lock-database"
+    "lockSingle": <optional boolean>
 }
 ```
 Response:
 ```
 {
-    "error": "Database not opened",
-    "errorCode": 1,
+    "result": true
 }
 ```
 
