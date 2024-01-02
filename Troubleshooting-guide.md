@@ -48,7 +48,7 @@ For now, the .json file needed can be symlinked or copied to those directions, f
 
 Brave browser uses the Chrome storage location for native messaging. Choose the Chrome checkbox in KeePassXC Browser integration settings. 
 
-If you use any other browser the configuration location can vary. In these cases the script file must be copied manually.
+In KeePasSXC's settings, Browser Integration's Advanced tab allows to set a single Custom Browser manually. When enabling that option with a path (possibly one of the above) will copy the manifest file to that location. If you use any other browser the configuration location can vary.
 
 #### Other browsers
 Some example Linux paths:
