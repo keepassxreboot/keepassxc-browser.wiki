@@ -173,7 +173,7 @@ owner @{HOME}/.mozilla/**/native-messaging-hosts/** ixr,
 /run/user/1000/app/org.keepassxc.KeePassXC/org.keepassxc.KeePassXC.BrowserServer wr,
 ```
 
-After adding the rules, restart the profile using `sudo aa-enforce /etc/apparmor.d/usr.bin/firefox`.
+After adding the rules, restart the profile using `sudo aa-enforce /etc/apparmor.d/usr.bin.firefox`.
 
 ### 7) Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
 
