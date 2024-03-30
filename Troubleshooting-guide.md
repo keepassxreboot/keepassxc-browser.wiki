@@ -21,7 +21,7 @@ Also there should be a registry entry found in the following location(s):
 - Tor Browser: `HKEY_CURRENT_USER\\Software\\Mozilla\\NativeMessagingHosts\\`
 - Edge: `HKEY_CURRENT_USER\\Software\\Microsoft\\Edge\\NativeMessagingHosts\\`
 
-The registry entry should only include a `(Default)` variable and a `org.keepassxc.keepassxc_browser` subfolder which also has a `(Default)` variable pointing to the actual JSON script path.
+The registry entry should have an `org.keepassxc.keepassxc_browser` subfolder which has a `(Default)` variable pointing to the actual JSON script path.
 
 #### Linux
 - Chrome: `~/.config/google-chrome/NativeMessagingHosts`
