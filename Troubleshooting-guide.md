@@ -60,8 +60,11 @@ Some example Linux paths:
 ### 2) Check the native messaging script file path and extension ID's
 After finding the `org.keepassxc.keepassxc_browser.json` check the `path` variable inside it. It should point to the exact location to the KeePassXC binary. In Windows this variable can also exists without a path.
 
-The extension ID under `allowed_origins` should be `chrome-extension://oboonakemofpalcgghocfoadofidjkkk/` for Chromium-based browsers and 
-`keepassxc-browser@keepassxc.org` under `allowed_extensions` for Firefox. There can be another ID seen with Chromium. This is the older version of the extension and it will be removed in the future from the script file.
+* Chromium-based Browsers, under `allowed_origins`:
+  * `chrome-extension://oboonakemofpalcgghocfoadofidjkkk/` for the Chrome Store extension
+  * `chrome-extension://pdffhmdngciaglkoonimfcmckehcpafo/` for the Edge store extension
+* Firefox-based Browsers, under `allowed_extensions`: 
+  * `keepassxc-browser@keepassxc.org`
 
 With Chromium-based browsers you can check that the extension ID is the same with what is shown at the extensions page.
 
