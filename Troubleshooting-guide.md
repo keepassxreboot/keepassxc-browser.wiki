@@ -25,11 +25,11 @@ The registry entry should have an `org.keepassxc.keepassxc_browser` subfolder wh
 
 #### Linux
 - Chrome: `~/.config/google-chrome/NativeMessagingHosts`
-- Chromium `~/.config/chromium/NativeMessagingHosts`
+- Chromium: `~/.config/chromium/NativeMessagingHosts`
 - Firefox: `~/.mozilla/native-messaging-hosts`
 - Vivaldi: `~/.config/vivaldi/NativeMessagingHosts`
 - Tor Browser: `~/.tor-browser/app/Browser/TorBrowser/Data/Browser/.mozilla/native-messaging-hosts`
-- Librewolf (Firefox-based) `~/.librewolf/native-messaging-hosts`
+- Librewolf (Firefox-based): `~/.librewolf/native-messaging-hosts`
 
 Tor Browser installed via the official .tar.gz package will look for the following folders (when extracted to the home folder):
 `/home/<user>/tor-browser_en-US/Browser/TorBrowser/Data/Browser/.mozilla/native-messaging-hosts/` and globally from `/usr/lib/mozilla/native-messaging-hosts/`.
@@ -43,8 +43,9 @@ For now, the .json file needed can be symlinked or copied to those directions, f
 - Chromium: `~/Library/Application Support/Chromium/NativeMessagingHosts`
 - Firefox: `~/Library/Application Support/Mozilla/NativeMessagingHosts`
 - Vivaldi: `~/Library/Application Support/Vivaldi/NativeMessagingHosts`
-- Tor Browser `~/Library/Application Support/TorBrowser-Data/Browser/Mozilla/NativeMessagingHosts`
-- Edge `~/Library/Application Support/Microsoft Edge/NativeMessagingHosts`
+- Tor Browser: `~/Library/Application Support/TorBrowser-Data/Browser/Mozilla/NativeMessagingHosts`
+- Edge: `~/Library/Application Support/Microsoft Edge/NativeMessagingHosts`
+- Arc: `~/Library/Application Support/Arc/User Data/NativeMessagingHosts`
 
 Brave browser uses the Chrome storage location for native messaging. Choose the Chrome checkbox in KeePassXC Browser integration settings. 
 
