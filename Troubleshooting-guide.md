@@ -173,7 +173,6 @@ If AppArmor is used with Firefox installed from PPA, the following rules must be
 # Native Messaging
 owner @{HOME}/.mozilla/**/native-messaging-hosts/** ixr,
 /usr/bin/keepassxc-proxy ixr,
-/var/lib/flatpak/app/org.keepassxc.KeePassXC/current/stable/active/files/bin/keepassxc-proxy ixr,
 /run/user/1000/org.keepassxc.KeePassXC.BrowserServer ixr,
 /run/user/1000/app/org.keepassxc.KeePassXC/org.keepassxc.KeePassXC.BrowserServer wr,
 ```
