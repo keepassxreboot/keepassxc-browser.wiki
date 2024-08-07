@@ -180,7 +180,9 @@ owner @{HOME}/.mozilla/**/native-messaging-hosts/** ixr,
 After adding the rules, restart the profile using `sudo aa-enforce /etc/apparmor.d/usr.bin.firefox`.
 
 To make sure if AppArmor is blocking the proxy, the following command can be used to identify the problem:
+
 `sudo journalctl -t audit | grep 'apparmor="DENIED"' | grep "$(which keepassxc-proxy)"`
+
 The output should show `DENIED` messages from AppArmor if the extra rules above are needed.
 
 ### 7) Windows-specific with Chromium based browsers (Chrome, Edge, Vivaldi, Brave etc..)
