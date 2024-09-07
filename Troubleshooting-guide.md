@@ -10,6 +10,7 @@ This is explained for Firefox on Linux but it's very similar for other setups.
 
 ### 1) After enabling Browser Integration and support for your browser
 When you encounter connection problems, you may have installed the extension with a fork of e.g. Firefox or Chromium. In this case consult the section "Other browsers".
+Please note that in general Flatpak and Snap based browsers are not supported, Ubuntu's Firefox Snap being an exception.
 Depending on the operating system the `org.keepassxc.keepassxc_browser.json` native messaging script file shoud be installed to these locations:
 #### Windows
 `AppData\Local\keepassxc` or to the KeePassXC directory if using portable version.
