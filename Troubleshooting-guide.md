@@ -48,7 +48,7 @@ For now, the .json file needed can be symlinked or copied to those directions, f
 - Edge: `~/Library/Application Support/Microsoft Edge/NativeMessagingHosts`
 - Arc: `~/Library/Application Support/Arc/User Data/NativeMessagingHosts`
 
-Brave browser uses the Chrome storage location for native messaging. Choose the Chrome checkbox in KeePassXC Browser integration settings. 
+Brave and Arc browsers can use the Chrome storage location for native messaging. Choose the Chrome checkbox in KeePassXC Browser integration settings. 
 
 In KeePasSXC's settings, Browser Integration's Advanced tab allows to set a single Custom Browser manually. When enabling that option with a path (possibly one of the above) will copy the manifest file to that location. If you use any other browser the configuration location can vary.
 
