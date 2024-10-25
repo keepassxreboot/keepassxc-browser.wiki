@@ -3,7 +3,8 @@
 It's possible to distribute global settings to the extension by using [3rdparty policy](https://mozilla.github.io/policy-templates/#3rdparty). Examples on how to distribute the policy can be found from [here](https://extensionworkshop.com/documentation/enterprise/enterprise-development/#distributing-your-policy).
 
 Link to the schema file:
-(TODO: Add link to schema file)
+
+https://github.com/keepassxreboot/keepassxc-browser/blob/develop/keepassxc-browser/managed_storage.json
 
 ## Properties
 
