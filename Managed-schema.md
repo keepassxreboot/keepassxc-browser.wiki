@@ -15,7 +15,7 @@ The following properties have certain specified values to be used:
 - `sortByRelevantEntry`
 
 `afterFillSortingTotp` ()
-- `sortByMatchingCredentials` (default)
+- `sortByMatchingCredentials`
 - `sortByRelevantEntry` (default)
 
 `bannerPosition` (Where to position the Credential Banner)
