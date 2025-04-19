@@ -125,6 +125,9 @@ And file `~/.config/firejail/keepassxc.local`:
 noblacklist ${RUNUSER}/app
 ```
 
+#### macOS: Sequoia
+Newer macOS versions might require a local network access permission for the browser. For example, Firefox must be enabled in _System Preferences -> Privacy & Settings -> Local Network_.
+
 ### 4) Debug the extension itself
 If everything else seems to be OK but you still have issues please try to debug the extension.
 
