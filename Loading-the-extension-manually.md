@@ -5,8 +5,9 @@ First, download and extract the sources of the current `develop` branch from [Gi
 It's recommeneded to temporarily disable the stable extension if that is installed. The temporary extension can give some kind of warning about unexpected property but that can be ignored. It's caused by the manifest.json file that contains browser specific properties for both Firefox and Chromium.
 
 ### Firefox
-1. Open `about:debugging#/runtime/this-firefox` and click _Load Temporary Add-on_.
-2. Browse to the extension's `keepassxc-browser/` subfolder and select `manifest.json` file.
+1. Run `npm run debug:firefox` or copy `dist/manifest_firefox.json` manually to replace the normal `manifest.json` file.
+2. Open `about:debugging#/runtime/this-firefox` and click _Load Temporary Add-on_.
+3. Browse to the extension's `keepassxc-browser/` subfolder and select `manifest.json` file.
 
 With Firefox you can also load a new Firefox process with the extension using `web-ext`. See https://extensionworkshop.com/documentation/develop/getting-started-with-web-ext/ for further information.
 
