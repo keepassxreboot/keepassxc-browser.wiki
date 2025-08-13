@@ -125,6 +125,10 @@ And file `~/.config/firejail/keepassxc.local`:
 noblacklist ${RUNUSER}/app
 ```
 
+#### Linux: Firefox (XDG desktop portal)
+
+To make sure Firefox and native messaging works correctly with GNU/Linux, set `widget.use-xdg-desktop-portal.native-messaging` to 2. More information [here](https://firefox-source-docs.mozilla.org/toolkit/components/extensions/webextensions/native-messaging-portal-design.html).
+
 #### macOS: Sequoia
 Newer macOS versions might require a local network access permission for the browser. For example, Firefox must be enabled in _System Preferences -> Privacy & Settings -> Local Network_.
 
