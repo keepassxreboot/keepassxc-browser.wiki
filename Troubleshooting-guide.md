@@ -32,6 +32,8 @@ The registry entry should have an `org.keepassxc.keepassxc_browser` subfolder wh
 - Tor Browser: `~/.tor-browser/app/Browser/TorBrowser/Data/Browser/.mozilla/native-messaging-hosts`
 - Librewolf (Firefox-based): `~/.librewolf/native-messaging-hosts`
 
+With Firefox and it variants, for example `$XDG_CONFIG_HOME/librewolf/native-messaging-hosts` is also supported with the latest versions.
+
 Tor Browser installed via the official .tar.gz package will look for the following folders (when extracted to the home folder):
 `/home/<user>/tor-browser_en-US/Browser/TorBrowser/Data/Browser/.mozilla/native-messaging-hosts/` and globally from `/usr/lib/mozilla/native-messaging-hosts/`.
 
