@@ -139,7 +139,7 @@ If everything else seems to be OK but you still have issues please try to debug 
 
 Chromium-based browsers:
 - Go to the extension page, check `Developer mode`
-- Click `backgroung page` link after the `Inspect views:` text
+- Click `service worker` link after the `Inspect views:` text
 
 Firefox:
 - Go to `about:debugging` and check `Enable add-on debugging`
