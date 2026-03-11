@@ -78,8 +78,10 @@ Connection between KeePassXC and the browser extension is managed by `keepassxc-
 If the binary doesn't start on macOS, please check the binary linking with the following command:
 `otool -L /Applications/KeePassXC.app/Contents/MacOS/keepassxc-proxy`
 It should show the following for QtNetwork and QtCore frameworks:
-`@executable_path/../Frameworks/QtNetwork.framework/Versions/5/QtNetwork`
-`@executable_path/../Frameworks/QtCore.framework/Versions/5/QtCore`
+```
+@loader_path/../Frameworks/libQt5Network.5.15.18.dylib
+@loader_path/../Frameworks/libQt5Core.5.15.18.dylib
+```
 
 #### Find the native messaging configuration path with strace
 If keepassxc-proxy is not launched and the extension still says it cannot connect, in Linux you can use `strace` to see where a browser tries to load the script file.
